@@ -43,7 +43,7 @@ public class ControladorAutenticacion {
         String token = servicioJwt.generarToken(userDetails);
 
         // se devuelve el token y el nombre del usuario
-        return ResponseEntity.ok(new RespuestaAuth(token, usuarioBD.getNombre()));
+        return ResponseEntity.ok(new RespuestaAuth(token, usuarioBD.getNombre(), usuarioBD.getIdUsuario()));
     }
 
     @PostMapping("/registrar")
@@ -57,8 +57,7 @@ public class ControladorAutenticacion {
         String token = servicioJwt.generarToken(detallesUsuario);
 
         // se devuelve el token y el nombre del usuario
-        return ResponseEntity.ok(new RespuestaAuth(token, usuarioGuardado.getNombre()));
-    }
+        return ResponseEntity.ok(new RespuestaAuth(token, usuarioGuardado.getNombre(), usuarioGuardado.getIdUsuario()));    }
 }
 
 // clase para recibir los datos de login
@@ -72,10 +71,12 @@ class SolicitudLogin {
 @Data
 class RespuestaAuth {
     String token;
-    String nombre; 
+    String nombre;
+    Long idUsuario;
 
-    public RespuestaAuth(String token, String nombre) {
+    public RespuestaAuth(String token, String nombre, Long idUsuario) {
         this.token = token;
         this.nombre = nombre;
+        this.idUsuario = idUsuario;
     }
 }
